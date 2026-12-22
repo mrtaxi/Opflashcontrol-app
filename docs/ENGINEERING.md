@@ -226,6 +226,10 @@ hardware range and clamps a minimum nonzero level.
 | 200 | 100 | |
 | 500 | 250 | maximum |
 
+Both `led:torch_0` and `led:torch_1` were also swept individually; their
+readback tables were identical, so the White and Yellow fine-tuning sliders
+share the same driver mapping and minimum.
+
 Empirically, for writes `>= 2` the driver readback is approximately
 `max(13, floor(value / 2))`; write `1` becomes `0`. Consequences:
 
