@@ -375,8 +375,10 @@ Not implemented yet.
 | Device: en-US / pl / uk via per-app locale | passed |
 | Flashlight left off after testing | yes |
 
-Screenshots are kept as local test artifacts outside the repository; the
-curated public screenshots in project metadata are unchanged.
+Screenshots are kept as local test artifacts outside the repository. The
+README was rewritten for the fork without the old upstream preview
+screenshots; public metadata screenshots are still the upstream ones until
+new English screenshots are added.
 
 ---
 
@@ -411,8 +413,21 @@ curated public screenshots in project metadata are unchanged.
 
 ---
 
+## Publication
+
+- Fork release `v1.6.4-modern-ui.1` is published on GitHub Releases and is the
+  current `releases/latest` target:
+  <https://github.com/mrtaxi/Opflashcontrol-app/releases/tag/v1.6.4-modern-ui.1>.
+- README Download section points to the fork Releases section; upstream
+  donation and author-only download badges were removed from the fork README.
+- The release APK is test-signed; switching from official or older preview
+  builds requires uninstall because the certificate differs.
+
 ## Backlog
 
+- Add screenshots of the new fork GUI **in English** to README/public
+  metadata: Controls, Advanced, About (and optionally Supporters). Replace
+  old upstream GUI screenshots; capture from the current release build.
 - Open a GUI PR from `feat/modern-ui` if the fork changes should be proposed
   upstream.
 - Wait for upstream response on PR #150; keep the bugfix PR focused.
