@@ -302,6 +302,43 @@ Planned GUI improvement (user request, 2026-12-22; not implemented yet):
 - Only implement this after verifying on device that independent channel
   control actually works (see test plan above).
 
+### Needs testing: Light cycles controls
+
+User report (2026-12-22): the **Light cycles** section in Advanced appears not
+to work as expected. Reported UI state included:
+
+- description: "Continuous LED effects. Active cycles stop when you leave this
+  tab or the app."
+- Delay: `229 ms`
+- Cycle brightness slider/value
+- "White / yellow alternate" -> "Start alternate"
+- "Brightness cycle" -> "Start brightness cycle"
+
+Observed behavior needs reproduction on device; do not assume the buttons are
+broken or that the cycle logic is correct until checked.
+
+Test plan:
+
+1. Root device: open Advanced, set delay to a clearly visible value (e.g.
+   500 ms) and Cycle brightness to e.g. 80, tap Start alternate. Verify the
+   White/Yellow channels actually alternate, the "Running" indicator appears,
+   and the button switches to Stop alternate.
+2. Tap Stop alternate / leave the tab / background the app; verify the cycle
+   stops, LEDs turn off, and all torch/flash/switch triggers stay attached.
+3. Tap Start brightness cycle; verify brightness visibly ramps up/down, the
+   Running indicator appears, Stop works, and leaving tab/pause stops it.
+4. Test changing Delay and Cycle brightness while a cycle is running; verify
+   both values are actually read by the running loop (`cycleDelayValue`,
+   `alternateBrightnessValue`).
+5. Inspect logcat and sysfs (`torch_0/1/brightness`, `switch_2`, triggers) while
+   starting/stopping; check whether `activeCycle`, coroutine job, and root
+   command batches are actually running.
+6. Check non-root behavior if a non-root device is available; brightness cycle
+   should only appear when `maxTorchLevel > 1`.
+7. Fix and document whatever is wrong, then record device verification.
+
+Not implemented yet.
+
 ---
 
 ## Verification summary
