@@ -288,7 +288,19 @@ Test plan:
    the user has touched them, with master only as the initial/default value
    for untouched channels; update prefs/default behavior if needed.
 
-Not implemented yet.
+Planned GUI improvement (user request, 2026-12-22; not implemented yet):
+
+- Add separate **on/off buttons/toggles for each LED channel** (White,
+  Yellow, plus White 2 / Yellow 2 when Quad-LED mode is enabled). Sliders
+  alone make per-LED switching inconvenient.
+- Toggling a channel off should turn off only that LED while the other stays
+  lit, preserving its brightness value; toggling it back on should restore
+  that saved value (or the master/default value if it was never set).
+- Keep the master power button and master slider separate; define clear
+  state semantics for per-channel toggles versus fine-tuning sliders and
+  persist per-channel enabled state if it survives restarts.
+- Only implement this after verifying on device that independent channel
+  control actually works (see test plan above).
 
 ---
 
@@ -361,6 +373,9 @@ curated public screenshots in project metadata are unchanged.
   `0 -> masterBrightness` fallback and `0 -> 1` sanitize path; run the test
   plan in Stage 5, then update UI semantics so one channel can be off while
   the other is lit.
+- GUI: add separate on/off controls for each LED channel (White, Yellow, and
+  Quad channels when enabled) so per-LED switching is convenient without
+  relying on sliders alone. Depends on independent control verification.
 - Keep upstream `LEDControlTileService` behavior intact; no tile redesign was
   attempted.
 - Revisit documentation links in README only if requested; keep the upstream
