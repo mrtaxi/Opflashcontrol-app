@@ -376,6 +376,9 @@ curated public screenshots in project metadata are unchanged.
 - GUI: add separate on/off controls for each LED channel (White, Yellow, and
   Quad channels when enabled) so per-LED switching is convenient without
   relying on sliders alone. Depends on independent control verification.
+- Investigate Light cycles controls in Advanced: user reports Start alternate
+  and Start brightness cycle (with Delay around 229 ms and Cycle brightness)
+  do not behave as expected. Run the test plan in Stage 5 and fix/verify.
 - Keep upstream `LEDControlTileService` behavior intact; no tile redesign was
   attempted.
 - Revisit documentation links in README only if requested; keep the upstream
