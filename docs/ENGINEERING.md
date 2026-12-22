@@ -11,7 +11,7 @@ gitignored) are removed. Keep this file updated after every milestone.
 | Stage | Scope | State |
 |---|---|---|
 | 0 | Fork of Bartixxx32/Opflashcontrol-app, baseline v1.6.4 | done |
-| 1 | Root cause and fix: preserve camera LED triggers on cleanup | PR #150 open, checks green, device verified |
+| 1 | Root cause and fix: preserve camera LED triggers on cleanup | PR #150 merged upstream (`e8ebe1b`), upstream v1.6.5 released |
 | 2 | Fork debug CI workflow (`testDebugUnitTest assembleDebug`) | done, green |
 | 3 | Material 3 Compose redesign, three tabs, one-handed layout | done, verified on device |
 | 4 | System per-app language: English, Polish, Ukrainian | done, verified on device |
@@ -88,7 +88,15 @@ In `LEDControlUtil.kt`:
   triggers attached; Quick Settings flashlight worked on first tap.
 - Root cause and recovery commands posted to upstream issue #148.
 - PR #150 description updated for guarded optional LED nodes; Sourcery review
-  items marked addressed; no upstream response yet.
+  items marked addressed.
+- Upstream author replied on 2026-12-22: "Thanks, that was the actual root
+  cause — I had no idea writing 0 to brightness detaches the triggers.
+  Merging." PR #150 was merged by Bartixxx32 at 2026-12-22 13:17 UTC as merge
+  commit `e8ebe1bf951316e533faf3ca42be9f1e6858a811`; issue #148 was closed.
+- Upstream released **v1.6.5** on 2026-12-22 with the trigger fix, release
+  flashlight control on exit, and root/path/non-root work. Upstream release:
+  <https://github.com/Bartixxx32/Opflashcontrol-app/releases/tag/v1.6.5>.
+  Fork branches already include the PR #150 fix (`dd3be2f`).
 
 ---
 
@@ -430,7 +438,8 @@ new English screenshots are added.
   old upstream GUI screenshots; capture from the current release build.
 - Open a GUI PR from `feat/modern-ui` if the fork changes should be proposed
   upstream.
-- Wait for upstream response on PR #150; keep the bugfix PR focused.
+- PR #150 is merged upstream and released as v1.6.5; no follow-up needed on
+  that PR. Optionally sync fork `master` with upstream v1.6.5 when convenient.
 - Optional GUI polish: TalkBack content descriptions for sliders, large
   font-scale pass, non-root device smoke test on Android 13+.
 - Root brightness range remap: the Ace 2 Pro driver effectively maps the
