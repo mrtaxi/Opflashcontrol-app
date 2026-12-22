@@ -1,35 +1,83 @@
 <resources>
-    <string name="command_executed">Akcja wykonana pomyślnie</string>
-    <string name="command_failed">Akcja sie nie powiodła</string>
-    <string name="master">Kontrola główna</string>
-    <string name="white">Kontrola koloru białego</string>
-    <string name="yellow">Kontrola koloru żółtego</string>
-    <string name="white2">Kontrola koloru białego/2</string>
-    <string name="yellow2">Kontrola koloru żółtego/2</string>
-    <string name="on">Włącz</string>
-    <string name="off">Wyłącz</string>
-    <string name="info">Tak, serio nie używaj tego zbyt często może doprowadzić do przegrzania/uszkodzenia flasha</string>
-    <string name="destroyer">Rozwalacz oczu</string>
-    <string name="quadled">Włącz tryb Quad-LED</string>
-    <string name="dualled">Włącz tryb Dual-LED</string>
-    <string name="error_io">Błąd polecenia: Wystąpił błąd IO</string>
-    <string name="error_permission">Błąd polecenia: Odrzucono uprawnienia</string>
-    <string name="error_interrupted">Błąd polecenia: Proces został przerwany</string>
-    <string name="error_retry_failed">Błąd żądania ROOT</string>
-    <string name="experimental">Odkryłeś menu eksperymentów!</string>
-    <string name="back">Powrót</string>
-    <string name="donate">Jeśli chcesz wesprzeć projekt, możesz nam przekazać darowiznę</string>
-    <string name="donate2">Stuknij, aby przejść do strony darowizn, lub przytrzymaj, aby zobaczyć listę wspierających</string>
-    <string name="supporters">Wspierający</string>
-    <string name="safety">Przywrócono bezpieczne wartości</string>
-    <string name="double_tap_to_turn_off">Tapnij dwa razy aby wyłączyć LEDy</string>
+    <!-- Tabs -->
+    <string name="tab_controls">Sterowanie</string>
+    <string name="tab_advanced">Zaawansowane</string>
+    <string name="tab_about">O aplikacji</string>
+
+    <!-- Controls tab -->
+    <string name="power_turn_on">Włącz</string>
+    <string name="power_turn_off">Wyłącz</string>
+    <string name="status_on">Latarka włączona</string>
+    <string name="status_off">Latarka wyłączona</string>
+    <string name="status_brightness_root">Jasność główna · %1$d</string>
+    <string name="mode_root">Sterowanie przez root</string>
+    <string name="mode_non_root">Tryb bez root · CameraManager</string>
+    <string name="master_brightness">Jasność główna</string>
     <string name="brightness">Jasność</string>
-    <string name="flashlight_off">Latarka OFF</string>
-    <string name="flashlight_on">Latarka ON</string>
-    <string name="burn_awareness">Jestem świadomy, że mogę spalić diodę LED</string>
-    <string name="default_brightness">Domyślna jasność</string>
-    <string name="set_as_default">Ustaw główny jako domyślną</string>
+    <string name="level_format">Poziom %1$d / %2$d</string>
+    <string name="single_level">Pojedynczy poziom jasności</string>
+    <string name="default_chip">Domyślna %1$d</string>
+    <string name="default_level_chip">Domyślny poziom %1$d</string>
+    <string name="set_as_default">Zapisz jako domyślną</string>
     <string name="default_brightness_set">Domyślna jasność ustawiona na %1$d</string>
-    <string name="delayvalue">Opóźnienie dla przełączania</string>
-    <string name="brightnessalternate">Jasność dla przełączania</string>
+    <string name="default_level_set">Domyślny poziom ustawiony na %1$d</string>
+    <string name="fine_tuning">Dokładna regulacja</string>
+    <string name="fine_tuning_hint">Opcjonalna jasność poszczególnych diod</string>
+    <string name="expand_fine_tuning">Pokaż dokładną regulację</string>
+    <string name="collapse_fine_tuning">Ukryj dokładną regulację</string>
+    <string name="white">Biały</string>
+    <string name="yellow">Żółty</string>
+    <string name="white2">Biały 2</string>
+    <string name="yellow2">Żółty 2</string>
+
+    <!-- Advanced tab -->
+    <string name="advanced_safety_title">Limit bezpieczeństwa jasności</string>
+    <string name="safety_description">Jasność powyżej %1$d zostanie zmniejszona do %2$d po 20 sekundach.</string>
+    <string name="burn_awareness">Wyłącz limit bezpieczeństwa jasności</string>
+    <string name="safety_disabled_warning">Limit bezpieczeństwa jest wyłączony. Wysoka jasność może przegrzać lub uszkodzić diodę LED.</string>
+    <string name="safety_triggered">Jasność przekroczyła limit. Przywrócono bezpieczne wartości.</string>
+    <string name="quad_title">Tryb Quad-LED</string>
+    <string name="quad_description">Steruj także drugą parą diod latarki i lampy błyskowej (kanały 2 i 3). Używaj tylko na urządzeniach z czterema kanałami LED.</string>
+    <string name="cycles_title">Cykle światła</string>
+    <string name="cycles_description">Ciągłe efekty LED. Aktywne cykle zatrzymają się po opuszczeniu tej zakładki lub aplikacji.</string>
+    <string name="delay">Opóźnienie</string>
+    <string name="delay_value">%1$d ms</string>
+    <string name="cycle_brightness">Jasność cyklu</string>
+    <string name="alternate_cycle">Naprzemienny biały / żółty</string>
+    <string name="alternate_start">Uruchom naprzemienny</string>
+    <string name="alternate_stop">Zatrzymaj naprzemienny</string>
+    <string name="brightness_cycle">Cykl jasności</string>
+    <string name="brightness_cycle_start">Uruchom cykl jasności</string>
+    <string name="brightness_cycle_stop">Zatrzymaj cykl jasności</string>
+    <string name="cycle_running">Działa</string>
+    <string name="cycle_root_only">Naprzemienny biały / żółty wymaga dostępu root.</string>
+    <string name="nonroot_cycle_unavailable">Cykl jasności wymaga wielu poziomów latarki.</string>
+    <string name="root_required">Dostęp root jest wymagany do dokładnej regulacji LED, ustawień bezpieczeństwa, trybu Quad-LED i Eye Destroyer.</string>
+    <string name="eye_title">Eye Destroyer</string>
+    <string name="eye_subtitle">Eksperymentalne · Wysokie ryzyko</string>
+    <string name="eye_warning">Wyzwala diody lampy błyskowej z ekstremalną mocą na krótki impuls. Może przegrzać lub trwale uszkodzić diody LED i jest bolesne dla oczu. Używaj na własne ryzyko.</string>
+    <string name="eye_arm">Uzbrój Eye Destroyer</string>
+    <string name="eye_countdown">Wyzwolenie za %1$d s</string>
+    <string name="eye_cancel">Anuluj</string>
+    <string name="eye_firing">Wyzwalanie…</string>
+    <string name="eye_cooldown">Odpoczynek %1$d s</string>
+
+    <!-- About tab -->
+    <string name="about_version">Wersja %1$s</string>
+    <string name="about_root_available">Dostęp root: dostępny</string>
+    <string name="about_root_unavailable">Dostęp root: niedostępny</string>
+    <string name="about_mode_root">Sterowanie LED: sysfs przez root</string>
+    <string name="about_mode_non_root">Sterowanie LED: CameraManager</string>
+    <string name="about_language_title">Język</string>
+    <string name="about_language_description">Język aplikacji jest zgodny z systemowym ustawieniem języka dla aplikacji: Ustawienia → Aplikacje → OnePlus Flash Control → Język. Obsługiwane języki: English, Українська, Polski.</string>
+    <string name="about_donate_title">Wesprzyj projekt</string>
+    <string name="about_donate_description">Jeśli aplikacja jest przydatna, możesz wesprzeć jej rozwój.</string>
+    <string name="supporters">Wspierający</string>
+    <string name="about_supporters_description">Zobacz osoby, które wsparły projekt.</string>
+    <string name="back">Powrót</string>
+
+    <!-- Quick Settings tile -->
+    <string name="double_tap_to_turn_off">Stuknij dwukrotnie, aby wyłączyć diody LED</string>
+    <string name="flashlight_off">Latarka wyłączona</string>
+    <string name="flashlight_on">Latarka włączona</string>
 </resources>

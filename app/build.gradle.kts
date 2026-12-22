@@ -52,7 +52,6 @@ kotlin {
 android {
     buildFeatures {
         compose = true
-        viewBinding = true
     }
     buildToolsVersion = "35.0.0"
     packaging {

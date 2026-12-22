@@ -1,41 +1,86 @@
 <resources>
     <string name="app_name" translatable="false">OnePlus Flash Control</string>
-    <string name="command_executed">Command executed</string>
-    <string name="master">Master control</string>
-    <string name="white">White control</string>
-    <string name="yellow">Yellow control</string>
-    <string name="white2">White control/2</string>
-    <string name="yellow2">Yellow control/2</string>
-    <string name="on">On</string>
-    <string name="off">Off</string>
-    <string name="info">Yes, really dont use it too often, it may overheat/destroy led</string>
-    <string name="destroyer">Eye destroer</string>
-    <string name="quadled">Go to Quad-LED</string>
-    <string name="dualled">Go to Dual-LED</string>
-    <string name="alternateon" translatable="false">Alternate ON</string>
-    <string name="alternateoff" translatable="false">Alternate OFF</string>
-    <string name="alternatebright" translatable="false">Alternate Brightness ON</string>
-    <string name="alternatebrightoff" translatable="false">Alternate Brightness OFF</string>
-    <string name="experimental">You discovered experimential and fun stuff</string>
-    <string name="back">Back</string>
-    <string name="delayvalue">Delay for alternate</string>
-    <string name="brightnessalternate">Brightness for alternate</string>
-    <string name="buycoffe" translatable="false">Buy me a coffee ☕</string>
-    <string name="donate" translatable="true">If you would like to support the project you can donate to us</string>
-    <string name="donate2" translatable="true">Tap to visit the donation page, or press and hold to view the supporters list</string>
-    <string name="supporters" translatable="true">Supporters</string>
-    <string name="double_tap_to_turn_off">Double-tap to turn off LEDs</string>
+
+    <!-- Tabs -->
+    <string name="tab_controls">Controls</string>
+    <string name="tab_advanced">Advanced</string>
+    <string name="tab_about">About</string>
+
+    <!-- Controls tab -->
+    <string name="power_turn_on">Turn on</string>
+    <string name="power_turn_off">Turn off</string>
+    <string name="status_on">Flashlight on</string>
+    <string name="status_off">Flashlight off</string>
+    <string name="status_brightness_root">Master brightness · %1$d</string>
+    <string name="mode_root">Root control</string>
+    <string name="mode_non_root">Non-root · CameraManager</string>
+    <string name="master_brightness">Master brightness</string>
     <string name="brightness">Brightness</string>
-    <string name="flashlight_off">Flashlight OFF</string>
-    <string name="flashlight_on">Flashlight ON</string>
-    <string name="command_failed">Failed to execute command</string>
-    <string name="error_io">Command failed: IO error occurred</string>
-    <string name="error_permission">Command failed: Permission denied</string>
-    <string name="error_interrupted">Command failed: Process interrupted</string>
-    <string name="error_retry_failed">Getting ROOT failed</string>
-    <string name="safety">Returned to safe limits</string>
-    <string name="burn_awareness">I am aware i can burn my LED</string>
-    <string name="default_brightness">Default Brightness</string>
-    <string name="set_as_default">Set master as default</string>
+    <string name="level_format">Level %1$d / %2$d</string>
+    <string name="single_level">Single brightness level</string>
+    <string name="default_chip">Default %1$d</string>
+    <string name="default_level_chip">Default level %1$d</string>
+    <string name="set_as_default">Save as default</string>
     <string name="default_brightness_set">Default brightness set to %1$d</string>
+    <string name="default_level_set">Default level set to %1$d</string>
+    <string name="fine_tuning">Fine tuning</string>
+    <string name="fine_tuning_hint">Optional brightness per LED</string>
+    <string name="expand_fine_tuning">Show fine tuning</string>
+    <string name="collapse_fine_tuning">Hide fine tuning</string>
+    <string name="white">White</string>
+    <string name="yellow">Yellow</string>
+    <string name="white2">White 2</string>
+    <string name="yellow2">Yellow 2</string>
+
+    <!-- Advanced tab -->
+    <string name="advanced_safety_title">Brightness safety limit</string>
+    <string name="safety_description">Brightness above %1$d is reduced to %2$d after 20 seconds.</string>
+    <string name="burn_awareness">Disable brightness safety limit</string>
+    <string name="safety_disabled_warning">Safety limit is off. High brightness can overheat or damage the LED.</string>
+    <string name="safety_triggered">Brightness exceeded the limit. Returned to safe levels.</string>
+    <string name="quad_title">Quad-LED mode</string>
+    <string name="quad_description">Also control the second pair of torch and flash LEDs (channels 2 and 3). Use only on devices with four LED channels.</string>
+    <string name="cycles_title">Light cycles</string>
+    <string name="cycles_description">Continuous LED effects. Active cycles stop when you leave this tab or the app.</string>
+    <string name="delay">Delay</string>
+    <string name="delay_value">%1$d ms</string>
+    <string name="cycle_brightness">Cycle brightness</string>
+    <string name="alternate_cycle">White / yellow alternate</string>
+    <string name="alternate_start">Start alternate</string>
+    <string name="alternate_stop">Stop alternate</string>
+    <string name="brightness_cycle">Brightness cycle</string>
+    <string name="brightness_cycle_start">Start brightness cycle</string>
+    <string name="brightness_cycle_stop">Stop brightness cycle</string>
+    <string name="cycle_running">Running</string>
+    <string name="cycle_root_only">White / yellow alternate requires root access.</string>
+    <string name="nonroot_cycle_unavailable">Brightness cycle requires multiple torch levels.</string>
+    <string name="root_required">Root access is required for LED fine tuning, safety settings, quad-LED mode and Eye Destroyer.</string>
+    <string name="eye_title">Eye Destroyer</string>
+    <string name="eye_subtitle">Experimental · High risk</string>
+    <string name="eye_warning">Fires the flash LEDs at extreme power for a short burst. It can overheat or permanently damage the LEDs and is painful to look at. Use at your own risk.</string>
+    <string name="eye_arm">Arm Eye Destroyer</string>
+    <string name="eye_countdown">Firing in %1$d s</string>
+    <string name="eye_cancel">Cancel</string>
+    <string name="eye_firing">Firing…</string>
+    <string name="eye_cooldown">Cooldown %1$d s</string>
+
+    <!-- About tab -->
+    <string name="about_version">Version %1$s</string>
+    <string name="about_root_available">Root access: available</string>
+    <string name="about_root_unavailable">Root access: not available</string>
+    <string name="about_mode_root">LED control: root sysfs</string>
+    <string name="about_mode_non_root">LED control: CameraManager fallback</string>
+    <string name="about_language_title">Language</string>
+    <string name="about_language_description">The app language follows the system per-app language setting: Settings → Apps → OnePlus Flash Control → Language. Supported languages: English, Українська, Polski.</string>
+    <string name="about_donate_title">Support the project</string>
+    <string name="about_donate_description">If you find the app useful, you can support its development.</string>
+    <string name="buycoffe" translatable="false">Buy me a coffee ☕</string>
+    <string name="supporters">Supporters</string>
+    <string name="about_supporters_description">View the people who supported the project.</string>
+    <string name="back">Back</string>
+
+    <!-- Quick Settings tile -->
+    <string name="double_tap_to_turn_off">Double-tap to turn off LEDs</string>
+    <string name="flashlight_off">Flashlight off</string>
+    <string name="flashlight_on">Flashlight on</string>
 </resources>

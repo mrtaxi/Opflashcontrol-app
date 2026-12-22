@@ -1,0 +1,83 @@
+<resources>
+    <!-- Tabs -->
+    <string name="tab_controls">Керування</string>
+    <string name="tab_advanced">Додатково</string>
+    <string name="tab_about">Про застосунок</string>
+
+    <!-- Controls tab -->
+    <string name="power_turn_on">Увімкнути</string>
+    <string name="power_turn_off">Вимкнути</string>
+    <string name="status_on">Ліхтар увімкнено</string>
+    <string name="status_off">Ліхтар вимкнено</string>
+    <string name="status_brightness_root">Основна яскравість · %1$d</string>
+    <string name="mode_root">Керування через root</string>
+    <string name="mode_non_root">Без root · CameraManager</string>
+    <string name="master_brightness">Основна яскравість</string>
+    <string name="brightness">Яскравість</string>
+    <string name="level_format">Рівень %1$d / %2$d</string>
+    <string name="single_level">Єдиний рівень яскравості</string>
+    <string name="default_chip">Типова %1$d</string>
+    <string name="default_level_chip">Типовий рівень %1$d</string>
+    <string name="set_as_default">Зберегти як типову</string>
+    <string name="default_brightness_set">Типову яскравість встановлено на %1$d</string>
+    <string name="default_level_set">Типовий рівень встановлено на %1$d</string>
+    <string name="fine_tuning">Точне налаштування</string>
+    <string name="fine_tuning_hint">Додаткова яскравість для кожного світлодіода</string>
+    <string name="expand_fine_tuning">Показати точне налаштування</string>
+    <string name="collapse_fine_tuning">Сховати точне налаштування</string>
+    <string name="white">Білий</string>
+    <string name="yellow">Жовтий</string>
+    <string name="white2">Білий 2</string>
+    <string name="yellow2">Жовтий 2</string>
+
+    <!-- Advanced tab -->
+    <string name="advanced_safety_title">Обмеження безпечної яскравості</string>
+    <string name="safety_description">Яскравість понад %1$d буде знижено до %2$d через 20 секунд.</string>
+    <string name="burn_awareness">Вимкнути обмеження безпечної яскравості</string>
+    <string name="safety_disabled_warning">Обмеження безпеки вимкнено. Висока яскравість може перегріти або пошкодити світлодіод.</string>
+    <string name="safety_triggered">Яскравість перевищила обмеження. Повернуто безпечні значення.</string>
+    <string name="quad_title">Режим Quad-LED</string>
+    <string name="quad_description">Керувати також другою парою світлодіодів ліхтаря та спалаху (канали 2 і 3). Використовуйте лише на пристроях із чотирма LED-каналами.</string>
+    <string name="cycles_title">Світлові цикли</string>
+    <string name="cycles_description">Безперервні LED-ефекти. Активні цикли зупиняються, коли ви залишаєте цю вкладку або застосунок.</string>
+    <string name="delay">Затримка</string>
+    <string name="delay_value">%1$d мс</string>
+    <string name="cycle_brightness">Яскравість циклу</string>
+    <string name="alternate_cycle">Чергування білого / жовтого</string>
+    <string name="alternate_start">Запустити чергування</string>
+    <string name="alternate_stop">Зупинити чергування</string>
+    <string name="brightness_cycle">Цикл яскравості</string>
+    <string name="brightness_cycle_start">Запустити цикл яскравості</string>
+    <string name="brightness_cycle_stop">Зупинити цикл яскравості</string>
+    <string name="cycle_running">Працює</string>
+    <string name="cycle_root_only">Чергування білого / жовтого потребує доступу root.</string>
+    <string name="nonroot_cycle_unavailable">Цикл яскравості потребує кількох рівнів ліхтаря.</string>
+    <string name="root_required">Доступ root потрібен для точного налаштування LED, параметрів безпеки, режиму Quad-LED і Eye Destroyer.</string>
+    <string name="eye_title">Eye Destroyer</string>
+    <string name="eye_subtitle">Експериментальне · Високий ризик</string>
+    <string name="eye_warning">Запускає світлодіоди спалаху на екстремальній потужності коротким імпульсом. Це може перегріти або назавжди пошкодити світлодіоди та завдати болю очам. Використовуйте на власний ризик.</string>
+    <string name="eye_arm">Підготувати Eye Destroyer</string>
+    <string name="eye_countdown">Запуск через %1$d с</string>
+    <string name="eye_cancel">Скасувати</string>
+    <string name="eye_firing">Спрацьовує…</string>
+    <string name="eye_cooldown">Перезарядка %1$d с</string>
+
+    <!-- About tab -->
+    <string name="about_version">Версія %1$s</string>
+    <string name="about_root_available">Доступ root: є</string>
+    <string name="about_root_unavailable">Доступ root: відсутній</string>
+    <string name="about_mode_root">Керування LED: sysfs через root</string>
+    <string name="about_mode_non_root">Керування LED: CameraManager</string>
+    <string name="about_language_title">Мова</string>
+    <string name="about_language_description">Мова застосунку відповідає системному налаштуванню мови для застосунку: Налаштування → Застосунки → OnePlus Flash Control → Мова. Підтримувані мови: English, Українська, Polski.</string>
+    <string name="about_donate_title">Підтримати проєкт</string>
+    <string name="about_donate_description">Якщо застосунок корисний, ви можете підтримати його розробку.</string>
+    <string name="supporters">Прихильники</string>
+    <string name="about_supporters_description">Переглянути людей, які підтримали проєкт.</string>
+    <string name="back">Назад</string>
+
+    <!-- Quick Settings tile -->
+    <string name="double_tap_to_turn_off">Двічі торкніться, щоб вимкнути світлодіоди</string>
+    <string name="flashlight_off">Ліхтар вимкнено</string>
+    <string name="flashlight_on">Ліхтар увімкнено</string>
+</resources>

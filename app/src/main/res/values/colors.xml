@@ -1,14 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Original Color Palette (OnePlus Red) -->
-    <!-- Restoring exact values from before A12+ Tuning -->
-    
-    <color name="material_dynamic_neutral40">#454545</color> <!-- Inactive Track (Dark Gray) -->
-    <color name="material_dynamic_neutral50">#EB0029</color> <!-- Thumb (Red) -->
-    <color name="material_dynamic_neutral60">#EB0029</color> <!-- Active Track (Red) -->
-    <color name="material_dynamic_neutral70">#333333</color> <!-- Button Background (Dark Gray) -->
-    <color name="material_dynamic_neutral90">#FFFFFF</color> <!-- Ticks/Text (White) -->
-    <color name="material_dynamic_tertiary90">#FF8A80</color> <!-- Accent Text (Light Red) -->
-    
-    <!-- Static Colors for A11 Fallback -->
-    <color name="oneplus_red">#EB0029</color>
+    <!-- Dark theme palette (also used by legacy views/tile) -->
+    <color name="app_background">#0E0E12</color>
+    <color name="app_surface">#16161C</color>
+    <color name="app_surface_high">#22222B</color>
+    <color name="app_outline">#3B3B48</color>
+    <color name="app_primary">#FF4655</color>
+    <color name="app_on_primary">#360006</color>
+    <color name="app_secondary">#FFC857</color>
+    <color name="app_on_secondary">#352400</color>
+    <color name="app_text_primary">#F3F3F7</color>
+    <color name="app_text_secondary">#B8B8C6</color>
+
+    <!-- Legacy names referenced by existing resources -->
+    <color name="material_dynamic_neutral40">#454545</color>
+    <color name="material_dynamic_neutral50">#FF4655</color>
+    <color name="material_dynamic_neutral60">#FF4655</color>
+    <color name="material_dynamic_neutral70">#2B2B36</color>
+    <color name="material_dynamic_neutral90">#FFFFFF</color>
+    <color name="material_dynamic_tertiary90">#FF8A80</color>
+    <color name="oneplus_red">#FF4655</color>
 </resources>
