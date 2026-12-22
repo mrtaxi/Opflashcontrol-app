@@ -15,6 +15,7 @@ gitignored) are removed. Keep this file updated after every milestone.
 | 2 | Fork debug CI workflow (`testDebugUnitTest assembleDebug`) | done, green |
 | 3 | Material 3 Compose redesign, three tabs, one-handed layout | done, verified on device |
 | 4 | System per-app language: English, Polish, Ukrainian | done, verified on device |
+| 5 | LED brightness scale measured; root-range remap planned | measured; not implemented |
 
 Active GUI branch: `feat/modern-ui` on the fork.
 Bugfix branch: `fix/camera-led-trigger` (PR #150, kept separate from the GUI
@@ -204,6 +205,53 @@ the Controls/Advanced tabs. Quick Settings `LEDControlTileService` remains.
 
 ---
 
+## Stage 5 — LED brightness scale measurement (planned remap)
+
+Measured on OnePlus Ace 2 Pro (2026-12-22) by writing values to
+`led:torch_0/brightness` and `led:torch_1/brightness` with `led:switch_2`
+enabled, then reading the brightness nodes back. The root app scale 0–500 is
+not 500 smooth steps at the LED: the OPLUS driver remaps it to a 0–250
+hardware range and clamps a minimum nonzero level.
+
+| App/sysfs write | Driver readback | Meaning |
+|---|---|---|
+| 0 | 0 | off |
+| 1 | 0 | off (below driver minimum) |
+| 2–27 | 13 | clamped minimum (~5.2% of 250) |
+| 28–29 | 14 | first steps |
+| 30 | 15 | |
+| 40 | 20 | |
+| 80 | 40 | |
+| 120 | 60 | |
+| 200 | 100 | |
+| 500 | 250 | maximum |
+
+Empirically, for writes `>= 2` the driver readback is approximately
+`max(13, floor(value / 2))`; write `1` becomes `0`. Consequences:
+
+- Effective non-zero range is about **250 hardware levels** (`13…250`), not
+  500; values `2…27` all produce the same minimum light.
+- Minimum usable root GUI value is `2`; `1` leaves the LED dark while the UI
+  may still show "on".
+- The lower ~5.2% of brightness is unreachable in root mode.
+- The upstream root slider (`0–500`) and the fork's current Compose root
+  slider inherit this misleading scale.
+
+Future remap (not implemented yet):
+
+- Present a truthful root brightness scale: either `13…250` mapped directly
+  to the driver range, or at minimum clamp the root UI slider to `2…500` and
+  treat `0/1` as off. Never sanitize `0` to `1` for main torch brightness.
+- If the UI scale changes, update all consumers consistently:
+  `default_brightness` preference migration, safety limit `120` / safe `80`
+  (currently expressed on the 0–500 request scale), Quad-LED/fine-tuning
+  sliders, cycle brightness, Eye Destroyer values, Quick Settings tile
+  `brightnessSteps`, and localized value labels.
+- Non-root control is separate: it maps to CameraManager torch strength
+  levels (`1..maxTorchLevel`), not to this 0–250 sysfs range.
+
+---
+
 ## Verification summary
 
 | Check | Result |
@@ -262,6 +310,12 @@ curated public screenshots in project metadata are unchanged.
 - Wait for upstream response on PR #150; keep the bugfix PR focused.
 - Optional GUI polish: TalkBack content descriptions for sliders, large
   font-scale pass, non-root device smoke test on Android 13+.
+- Root brightness range remap: the Ace 2 Pro driver effectively maps the
+  current 0–500 request scale to 0–250 with a minimum of 13 (`1` turns the
+  LED off, `2–27` all give the minimum). Plan: switch to a truthful 13–250
+  scale (or clamp `2–500` with explicit off semantics), migrate
+  `default_brightness`, safety threshold/safe values, tile steps, cycles and
+  labels together. See Stage 5.
 - Keep upstream `LEDControlTileService` behavior intact; no tile redesign was
   attempted.
 - Revisit documentation links in README only if requested; keep the upstream
