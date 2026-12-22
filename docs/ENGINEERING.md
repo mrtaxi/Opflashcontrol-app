@@ -302,6 +302,16 @@ Planned GUI improvement (user request, 2026-12-22; not implemented yet):
 - Only implement this after verifying on device that independent channel
   control actually works (see test plan above).
 
+### Idea: minimal yellow LED light control / tile
+
+User request (2026-12-22; not implemented yet): add a "title/tile" (exact UI
+form to confirm: Quick Settings tile, preset or dedicated control) for
+minimal yellow LED illumination. Useful in the dark when bright flashlight is
+unwanted. It should use the minimum usable Yellow channel level (driver
+minimum 13/250), depend on verified independent Yellow control, and define
+whether the White channel is off and how the tile interacts with the main
+power state. Record as a future feature.
+
 ### Needs testing: Light cycles controls
 
 User report (2026-12-22): the **Light cycles** section in Advanced appears not
@@ -416,6 +426,9 @@ curated public screenshots in project metadata are unchanged.
 - Investigate Light cycles controls in Advanced: user reports Start alternate
   and Start brightness cycle (with Delay around 229 ms and Cycle brightness)
   do not behave as expected. Run the test plan in Stage 5 and fix/verify.
+- Add a minimal yellow LED light option/tile for dark environments where
+  bright light is unwanted; clarify whether it should be a Quick Settings
+  tile, preset or dedicated control. See Stage 5.
 - Keep upstream `LEDControlTileService` behavior intact; no tile redesign was
   attempted.
 - Revisit documentation links in README only if requested; keep the upstream
