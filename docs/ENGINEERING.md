@@ -16,12 +16,19 @@ gitignored) are removed. Keep this file updated after every milestone.
 | 3 | Material 3 Compose redesign, three tabs, one-handed layout | done, verified on device |
 | 4 | System per-app language: English, Polish, Ukrainian | done, verified on device |
 | 5 | LED brightness scale measured; root-range remap planned | measured; not implemented |
+| 6 | Fork release preview `v1.6.4-modern-ui.1` with APK and README download link | done |
 
 Active GUI branch: `feat/modern-ui` on the fork.
 Bugfix branch: `fix/camera-led-trigger` (PR #150, kept separate from the GUI
 branch so the upstream fix remains reviewable).
 
 PR #150: <https://github.com/Bartixxx32/Opflashcontrol-app/pull/150>
+
+Fork release preview:
+<https://github.com/mrtaxi/Opflashcontrol-app/releases/tag/v1.6.4-modern-ui.1>
+(tag `v1.6.4-modern-ui.1`, commit `11f87ae`, test-signed APK
+`opflashcontrol-1.6.4-modern-ui.1.apk`, 37,787,323 bytes, SHA-256
+`b431957838c84659e3be560f4e185cebd30bd2d525d1004d8e53f63a90924f28`).
 
 ---
 
