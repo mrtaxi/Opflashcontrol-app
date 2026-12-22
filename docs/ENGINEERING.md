@@ -1,0 +1,287 @@
+# OnePlus Flash Control — engineering log
+
+Public, sanitized engineering log for the `mrtaxi/Opflashcontrol-app` fork.
+Local paths, test artifacts and the private working copy (`PROGRESS.md`,
+gitignored) are removed. Keep this file updated after every milestone.
+
+---
+
+## Status
+
+| Stage | Scope | State |
+|---|---|---|
+| 0 | Fork of Bartixxx32/Opflashcontrol-app, baseline v1.6.4 | done |
+| 1 | Root cause and fix: preserve camera LED triggers on cleanup | PR #150 open, checks green, device verified |
+| 2 | Fork debug CI workflow (`testDebugUnitTest assembleDebug`) | done, green |
+| 3 | Material 3 Compose redesign, three tabs, one-handed layout | done, verified on device |
+| 4 | System per-app language: English, Polish, Ukrainian | done, verified on device |
+
+Active GUI branch: `feat/modern-ui` on the fork.
+Bugfix branch: `fix/camera-led-trigger` (PR #150, kept separate from the GUI
+branch so the upstream fix remains reviewable).
+
+PR #150: <https://github.com/Bartixxx32/Opflashcontrol-app/pull/150>
+
+---
+
+## Target devices
+
+| Device | Platform / ROM | Role |
+|---|---|---|
+| OnePlus Ace 2 Pro | Snapdragon 8 Gen 2 (kalama), ColorOS 14 / Android 14, rooted | Primary test device for the fork |
+| OnePlus 7 Pro | Snapdragon 855, author's device, dual-LED layout | Upstream author; not directly accessible for fork testing |
+
+The upstream app targets rooted OnePlus devices with dual-tone flash LEDs and
+offers a CameraManager fallback on non-rooted Android 13+ devices.
+
+---
+
+## Stage 1 — camera LED trigger fix (PR #150)
+
+### Root cause
+
+Linux LED core `brightness_store()` calls `led_trigger_remove()` whenever a
+brightness node is written with `0`. OnePlus camera HAL drives the
+torch/flash/switch LEDs through registered triggers, for example:
+
+- `led:torch_0` -> `torch0_trigger`, `led:torch_1` -> `torch1_trigger`;
+- `led:flash_0` -> `flash0_trigger`, `led:flash_1` -> `flash1_trigger`;
+- `led:switch_2` -> `switch2_trigger`.
+
+The old cleanup/off path wrote `0`, permanently detaching these triggers until
+reboot. As a result, the system Quick Settings flashlight and camera torch
+stopped working after using the app. The symptom is not SoC-specific: the
+upstream author reported the same intermittent behavior on a OnePlus 7 Pro in
+issue #2, while the fork reproduced it reliably on a OnePlus Ace 2 Pro.
+
+### Fix
+
+In `LEDControlUtil.kt`:
+
+- `powerOffCommands()` reads the currently attached trigger name from the
+  LED's `trigger` sysfs file, writes `0`, then re-attaches that exact trigger.
+- If the trigger was already detached, for example after upgrading from an
+  older app version, it re-attaches the derived default trigger only when
+  that trigger name is present in the available trigger list.
+- All brightness writes are guarded with `[ ! -e path ] || echo ...`, and
+  `powerOffCommands()` skips missing nodes via `if [ -e path ]`. This keeps
+  cleanup working on dual-LED phones where optional `torch_2/3` nodes do not
+  exist, even with `set -e` enabled.
+- The root shell batch runs with `set -e`; non-zero exit status and shell
+  output are propagated as failures instead of being silently ignored.
+- `cleanup()` powers off every discovered torch/flash/switch brightness node
+  and restores each trigger.
+
+### Verification
+
+- Updated `LedControllerTest` command assertions.
+- Fork CI `Build debug APK` run `50939079345` green (unit tests + debug APK).
+- On-device check on Ace 2 Pro: app On -> Off -> Home cleanup left all five
+  triggers attached; Quick Settings flashlight worked on first tap.
+- Root cause and recovery commands posted to upstream issue #148.
+- PR #150 description updated for guarded optional LED nodes; Sourcery review
+  items marked addressed; no upstream response yet.
+
+---
+
+## Stage 2 — fork CI workflow
+
+The upstream workflow depends on release secrets that are not available in the
+fork. The fork uses a simple `Build debug APK` workflow:
+
+```yaml
+./gradlew testDebugUnitTest assembleDebug --stacktrace
+```
+
+It uploads `app/build/outputs/apk/debug/app-debug.apk` as artifact
+`opflashcontrol-debug-apk` on pushes and manual dispatch. Each CI debug APK is
+signed with a fresh debug certificate, so installing over a previous debug
+build requires uninstall/reinstall.
+
+---
+
+## Stage 3 — Material 3 Compose redesign
+
+### Decisions
+
+- Dark theme only.
+- Jetpack Compose + Material 3 using the existing Compose BOM; host Compose
+  with `ComposeView` so no new activity-compose dependency is needed.
+- Tabs are accepted: **Controls / Advanced / About**.
+- Primary power button and master brightness slider belong in the thumb zone;
+  top of the screen is informational.
+- Dangerous/extreme features are separated from the normal flow.
+- Existing LED/brightness/root/non-root behavior and PR #150 trigger
+  restoration are preserved.
+
+### Architecture
+
+- `MainActivity` extends `AppCompatActivity`, owns LED/preferences/safety
+  state as Compose-observable properties, and renders `MainScreen()`.
+- `LedController` remains the single LED command layer; root batches stay
+  serialized on its single executor.
+- Preferences: `burn_aware`, `default_brightness` (existing) and `quad_led`
+  (new, persisted in `OpFlashControlPrefs`).
+- Compose state lives in the activity; there is no ViewModel dependency.
+- Cycle jobs run on `Dispatchers.Default`; UI/state updates run on the main
+  dispatcher. The root command queue is never flooded from the main thread.
+- `onPause` stops safety/cycles/countdown/cooldown, runs `ledController.cleanup()`
+  and resets on-state so the system can reclaim the flashlight.
+
+### Tabs
+
+**Controls**
+
+- Status hero card: on/off state, current configured brightness, root or
+  non-root mode.
+- Master brightness card anchored near the bottom thumb zone using
+  `BoxWithConstraints` + `heightIn(min = viewportHeight)` and
+  `Arrangement.SpaceBetween`; expands upward when fine tuning opens.
+- Root scale 0–500; non-root slider maps 1..`maxTorchLevel` through
+  `levelToBrightness()` / controller mapping.
+- Save-current-as-default action; `default_brightness` stored on the same
+  0–500 scale used by the Quick Settings tile.
+- Collapsible `Fine tuning`: White and Yellow sliders; White 2 and Yellow 2
+  appear when Quad-LED mode is enabled.
+
+**Advanced**
+
+- Brightness safety limit card. Root only. Normal behavior preserved:
+  brightness above 120 for more than 20 seconds is reverted to 80 (master,
+  white, yellow and enabled quad channels), with a toast and latch until
+  values are safe or burn-aware is enabled. Disabling the limit shows an
+  explicit error-container warning and persists `burn_aware`.
+- Quad-LED mode switch; when enabled while lit, re-applies current channels
+  to `torch_2/3` paths.
+- Light cycles:
+  - white/yellow alternate (root only);
+  - brightness cycle (root, or non-root when device exposes multiple torch
+    levels);
+  - delay slider 50–3000 ms, cycle brightness 1–500 (root);
+  - leaving the tab or pausing stops active cycles and turns LEDs off.
+- Eye Destroyer card (root only):
+  - warning icon, high-risk subtitle and warning text;
+  - Arm -> 3 second countdown with Cancel;
+  - high-power flash LEDs for a short 300 ms pulse;
+  - full `cleanup()` in `finally` so triggers are restored even if the
+    coroutine is cancelled;
+  - 5 second cooldown before arming again;
+  - main LED turned off before the pulse; countdown cancelled on tab change.
+- Non-root devices see only the root-required notice plus available cycle
+  controls; root-only cards are hidden.
+
+**About**
+
+- App version from package manager, root availability and active LED mode.
+- Language explanation pointing to the Android system per-app language
+  setting; no in-app language selector.
+- Donation button opens the project page; Supporters opens the Compose
+  supporters screen.
+- `SupportersActivity` rewritten with Compose and Glide via `AndroidView`;
+  root is a `Surface` so default content color is correct in the dark theme.
+
+### Cleanup
+
+Removed legacy `BaseActivity`, `MainActivity2`, `ExperimentalActivity`,
+`SupportersAdapter` and all XML layout files; removed `viewBinding` from
+Gradle. Features from the quad-LED and experimental screens are folded into
+the Controls/Advanced tabs. Quick Settings `LEDControlTileService` remains.
+
+---
+
+## Stage 4 — localization
+
+- `res/xml/locales_config.xml` declares `en-US`, `pl`, `uk`.
+- `AndroidManifest.xml` sets `android:localeConfig="@xml/locales_config"`.
+- Default `values/strings.xml` is English; `values-pl/` and `values-uk/` are
+  complete translations.
+- Language follows the Android system per-app language setting, matching the
+  approach used in the maintainer's Wattmeter app.
+- Verified on device by switching app locales with
+  `cmd locale set-app-locales com.bartixxx.opflashcontrol --locales ...`:
+  system default rendered Ukrainian, `en-US` rendered English, `pl` rendered
+  Polish. Locale override was cleared afterwards.
+
+---
+
+## Verification summary
+
+| Check | Result |
+|---|---|
+| PR #150 fork CI `50939079345` | green |
+| GUI branch CI `50944863815` | green |
+| Thumb-zone layout CI `50945730461` | green |
+| Final GUI CI `50946475234` | green (unit tests + debug APK) |
+| Device: On/Off, slider, fine tuning | passed on Ace 2 Pro |
+| Device: Advanced cards, cycles layout, Eye Destroyer countdown/pulse/cooldown | passed |
+| Device: triggers after Off and Eye Destroyer cleanup | all attached (`torch0/1`, `flash0/1`, `switch2`) |
+| Device: About, Supporters, back navigation | passed |
+| Device: en-US / pl / uk via per-app locale | passed |
+| Flashlight left off after testing | yes |
+
+Screenshots are kept as local test artifacts outside the repository; the
+curated public screenshots in project metadata are unchanged.
+
+---
+
+## Build and test
+
+- Fork CI: GitHub Actions `Build debug APK` workflow with JDK 21.
+- Command: `./gradlew testDebugUnitTest assembleDebug --stacktrace`.
+- Artifact: `opflashcontrol-debug-apk` containing
+  `app/build/outputs/apk/debug/app-debug.apk`.
+- On-device local Gradle build is unavailable; use CI artifacts and install
+  with `pm install` on a rooted test device.
+- Because debug APKs from CI use a fresh debug certificate, uninstall the
+  previous debug build before installing a new CI APK.
+
+---
+
+## Where things live
+
+- `app/src/main/java/com/bartixxx/opflashcontrol/MainActivity.kt` — state,
+  LED/safety/cycle logic and Compose screens.
+- `app/src/main/java/com/bartixxx/opflashcontrol/SupportersActivity.kt` —
+  Compose supporters list.
+- `app/src/main/java/com/bartixxx/opflashcontrol/LEDControlUtil.kt` —
+  `LedController` root command generation, trigger restoration and cleanup.
+- `app/src/main/java/com/bartixxx/opflashcontrol/ui/theme/` — dark palette,
+  Material 3 theme and typography.
+- `app/src/main/res/values*/strings.xml` plus `res/xml/locales_config.xml` —
+  English/Polish/Ukrainian resources and per-app locale declaration.
+- `.github/workflows/android.yml` — fork debug build workflow.
+- `docs/ENGINEERING.md` — this sanitized public log.
+- `PROGRESS.md` — private local working log, gitignored, not committed.
+
+---
+
+## Backlog
+
+- Open a GUI PR from `feat/modern-ui` if the fork changes should be proposed
+  upstream.
+- Wait for upstream response on PR #150; keep the bugfix PR focused.
+- Optional GUI polish: TalkBack content descriptions for sliders, large
+  font-scale pass, non-root device smoke test on Android 13+.
+- Keep upstream `LEDControlTileService` behavior intact; no tile redesign was
+  attempted.
+- Revisit documentation links in README only if requested; keep the upstream
+  README focused on the original project description.
+
+---
+
+## Decisions
+
+- Keep PR #150 (`fix/camera-led-trigger`) separate from the GUI branch.
+- Never write `0` to an LED brightness node without restoring its camera
+  trigger; read the exact active trigger first.
+- Guard optional LED nodes with existence checks so dual-LED devices and
+  `set -e` are safe.
+- Dark-only Material 3 Compose UI hosted through `ComposeView`.
+- Power control and master brightness stay in the thumb zone; dangerous
+  features live under Advanced with explicit warnings and timing safeguards.
+- Eye Destroyer is a short timed pulse, not a persistent high-power state, and
+  always ends in full cleanup with trigger restoration.
+- App language is selected only through the Android per-app language setting;
+  no in-app language picker.
+- Local private notes (`PROGRESS.md`) stay ignored; sanitized engineering
+  history is committed in `docs/ENGINEERING.md`.
