@@ -72,10 +72,8 @@
     <string name="about_mode_non_root">LED control: CameraManager fallback</string>
     <string name="about_language_title">Language</string>
     <string name="about_language_description">The app language follows the system per-app language setting: Settings → Apps → OnePlus Flash Control → Language. Supported languages: English, Українська, Polski.</string>
-    <string name="about_donate_title">Support the project</string>
-    <string name="about_donate_description">If you find the app useful, you can support its development.</string>
-    <string name="buycoffe" translatable="false">Buy me a coffee ☕</string>
     <string name="supporters">Supporters</string>
+    <string name="open_supporters">View supporters</string>
     <string name="about_supporters_description">View the people who supported the project.</string>
     <string name="back">Back</string>
 

@@ -176,8 +176,10 @@ build requires uninstall/reinstall.
 - App version from package manager, root availability and active LED mode.
 - Language explanation pointing to the Android system per-app language
   setting; no in-app language selector.
-- Donation button opens the project page; Supporters opens the Compose
-  supporters screen.
+- Supporters card opens the Compose supporters screen. The upstream
+  "Buy me a coffee" donation UI was intentionally removed from the fork
+  (GPL-3.0 allows modification; author attribution and supporters list are
+  kept).
 - `SupportersActivity` rewritten with Compose and Glide via `AndroidView`;
   root is a `Surface` so default content color is correct in the dark theme.
 
@@ -452,3 +454,8 @@ curated public screenshots in project metadata are unchanged.
   no in-app language picker.
 - Local private notes (`PROGRESS.md`) stay ignored; sanitized engineering
   history is committed in `docs/ENGINEERING.md`.
+- Fork-only UI direction: the redesigned GUI is not planned for an upstream
+  PR; only functional fixes (such as PR #150) are intended for upstream.
+  Accordingly, the fork removes the upstream "Buy me a coffee" donation UI
+  while keeping license/attribution and the supporters list; if any change
+  is ever proposed upstream, upstream donation UI must not be removed.

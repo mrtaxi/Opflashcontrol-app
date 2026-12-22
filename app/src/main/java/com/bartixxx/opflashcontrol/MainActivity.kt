@@ -3,7 +3,6 @@ package com.bartixxx.opflashcontrol
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
-import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -655,16 +654,6 @@ class MainActivity : AppCompatActivity() {
         }
         selectedTab = index
         VibrationUtil.vibrate(this@MainActivity, 30L)
-    }
-
-    private fun openDonationPage() {
-        runCatching {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://buymeacoffee.com/bartixxx32")))
-        }
-        val handler = Handler(Looper.getMainLooper())
-        handler.postDelayed({ VibrationUtil.vibrate(this@MainActivity, 100L) }, 0L)
-        handler.postDelayed({ VibrationUtil.vibrate(this@MainActivity, 100L) }, 100L)
-        handler.postDelayed({ VibrationUtil.vibrate(this@MainActivity, 100L) }, 200L)
     }
 
     private fun openSupporters() {
@@ -1704,30 +1693,16 @@ class MainActivity : AppCompatActivity() {
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        text = stringResource(R.string.about_donate_title),
+                        text = stringResource(R.string.supporters),
                         style = MaterialTheme.typography.titleMedium
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        text = stringResource(R.string.about_donate_description),
+                        text = stringResource(R.string.about_supporters_description),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(Modifier.height(14.dp))
-                    Button(
-                        onClick = { openDonationPage() },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(52.dp),
-                        shape = RoundedCornerShape(16.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                        )
-                    ) {
-                        Text(stringResource(R.string.buycoffe))
-                    }
-                    Spacer(Modifier.height(10.dp))
                     OutlinedButton(
                         onClick = { openSupporters() },
                         modifier = Modifier
@@ -1735,14 +1710,8 @@ class MainActivity : AppCompatActivity() {
                             .height(48.dp),
                         shape = RoundedCornerShape(16.dp)
                     ) {
-                        Text(stringResource(R.string.supporters))
+                        Text(stringResource(R.string.open_supporters))
                     }
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(R.string.about_supporters_description),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
                 }
             }
         }

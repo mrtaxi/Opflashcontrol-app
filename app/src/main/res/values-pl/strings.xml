@@ -70,9 +70,8 @@
     <string name="about_mode_non_root">Sterowanie LED: CameraManager</string>
     <string name="about_language_title">Język</string>
     <string name="about_language_description">Język aplikacji jest zgodny z systemowym ustawieniem języka dla aplikacji: Ustawienia → Aplikacje → OnePlus Flash Control → Język. Obsługiwane języki: English, Українська, Polski.</string>
-    <string name="about_donate_title">Wesprzyj projekt</string>
-    <string name="about_donate_description">Jeśli aplikacja jest przydatna, możesz wesprzeć jej rozwój.</string>
     <string name="supporters">Wspierający</string>
+    <string name="open_supporters">Zobacz wspierających</string>
     <string name="about_supporters_description">Zobacz osoby, które wsparły projekt.</string>
     <string name="back">Powrót</string>
 

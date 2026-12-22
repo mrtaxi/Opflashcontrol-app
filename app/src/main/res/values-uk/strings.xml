@@ -70,9 +70,8 @@
     <string name="about_mode_non_root">Керування LED: CameraManager</string>
     <string name="about_language_title">Мова</string>
     <string name="about_language_description">Мова застосунку відповідає системному налаштуванню мови для застосунку: Налаштування → Застосунки → OnePlus Flash Control → Мова. Підтримувані мови: English, Українська, Polski.</string>
-    <string name="about_donate_title">Підтримати проєкт</string>
-    <string name="about_donate_description">Якщо застосунок корисний, ви можете підтримати його розробку.</string>
     <string name="supporters">Прихильники</string>
+    <string name="open_supporters">Переглянути прихильників</string>
     <string name="about_supporters_description">Переглянути людей, які підтримали проєкт.</string>
     <string name="back">Назад</string>
 
