@@ -254,6 +254,42 @@ Future remap (not implemented yet):
 - Non-root control is separate: it maps to CameraManager torch strength
   levels (`1..maxTorchLevel`), not to this 0–250 sysfs range.
 
+### Needs testing: independent White / Yellow control
+
+User report (2026-12-22): turning the two LEDs on separately appears not to
+work in the current GUI. Treat this as unverified but suspected broken; test
+on device before changing behavior.
+
+Likely causes to check:
+
+- `applyCurrentLedState()` and the On path treat fine-tuning value `0` as
+  "unset" and substitute `masterBrightness`, so setting Yellow (or White) to
+  `0` does not turn that channel off while the other is on.
+- `LedController.sanitizeBrightness()` maps `0 -> 1`; the driver maps `1 -> 0`
+  for torch nodes (see the measured mapping above), so sending `1` might
+  actually allow one channel to stay dark, but the app never reaches that
+  path because of the master fallback.
+- Both torch channels are enabled through the shared `led:switch_2` node;
+  verify whether channel `off` is per-LED brightness or whether the hardware
+  requires another switch node (`switch_0`/`switch_1` have trigger `none`).
+
+Test plan:
+
+1. In the GUI, turn on with White set (e.g. 100) and Yellow set to 0; check
+   whether only White lights.
+2. Repeat with Yellow set and White 0.
+3. Inspect `led:torch_0/brightness`, `led:torch_1/brightness` and
+   `led:switch_2/brightness` after each attempt; verify triggers remain
+   attached.
+4. Test raw sysfs writes separately (`1` vs `0` on one torch node while the
+   other is lit), restoring triggers if `0` is written, to separate app
+   fallback logic from hardware capability.
+5. Decide the UI semantics: `0` should mean off for fine-tuning sliders once
+   the user has touched them, with master only as the initial/default value
+   for untouched channels; update prefs/default behavior if needed.
+
+Not implemented yet.
+
 ---
 
 ## Verification summary
@@ -320,6 +356,11 @@ curated public screenshots in project metadata are unchanged.
   scale (or clamp `2–500` with explicit off semantics), migrate
   `default_brightness`, safety threshold/safe values, tile steps, cycles and
   labels together. See Stage 5.
+- Test and likely fix independent White / Yellow LED control: user reports
+  turning LEDs on separately does not currently work. Suspect the
+  `0 -> masterBrightness` fallback and `0 -> 1` sanitize path; run the test
+  plan in Stage 5, then update UI semantics so one channel can be off while
+  the other is lit.
 - Keep upstream `LEDControlTileService` behavior intact; no tile redesign was
   attempted.
 - Revisit documentation links in README only if requested; keep the upstream
